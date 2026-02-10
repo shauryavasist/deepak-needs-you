@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Priyal ❤️</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle, #ff6f91, #ff9671);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Envelope */
+.envelope {
+  width: 320px;
+  height: 200px;
+  background: #d64550;
+  position: relative;
+  cursor: pointer;
+  border-radius: 10px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #e85a70;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform 1s ease;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.letter {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  width: 90%;
+  background: rgba(255,255,255,0.95);
+  color: #333;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  opacity: 0;
+  transition: all 1.2s ease;
+}
+
+.envelope.open .letter {
+  transform: translateX(-50%) translateY(-140px);
+  opacity: 1;
+}
+
+h1 {
+  color: #e63946;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 60px;
+}
+
+button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+#yesBtn {
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: white;
+}
+
+#noBtn {
+  right: 0;
+  background: #999;
+  color: white;
+}
+
+/* Floating hearts */
+.floating {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/14/audio_4e6f7c1e9d.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="letter">
+    <h1>Priyal, will you be my Valentine? ❤️</h1>
+    <h2>— Shaurya</h2>
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const music = document.getElementById("music");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+let musicStarted = false;
+
+// Open envelope and start music
+envelope.addEventListener("click", () => {
+  envelope.classList.add("open");
+  if (!musicStarted) {
+    music.volume = 0.4;
+    music.play();
+    musicStarted = true;
+  }
+});
+
+// No button dodges
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 50;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Yes button shows final message on the same page
+yesBtn.addEventListener("click", () => {
+  document.querySelector(".letter").innerHTML = `
+    <h1>See you on Valentine's Day! ❤️</h1>
+    <p style="margin-top:20px; font-size:1.2rem;">Can't wait to celebrate with you, Priyal!</p>
+  `;
+});
+
+// Floating hearts
+setInterval(() => {
+  const el = document.createElement("div");
+  el.className = "floating";
+  el.innerHTML = Math.random() > 0.5 ? "❤" : "✨";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = Math.random() * 25 + 15 + "px";
+  el.style.animationDuration = Math.random() * 4 + 6 + "s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 10000);
+}, 300);
+</script>
+</body>
+</html>
